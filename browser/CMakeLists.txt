@@ -15,6 +15,7 @@ if (NOT EXISTS "${_kit}/cmake/WnkApp.cmake")
     message(FATAL_ERROR "The webOS native app kit is not at ${_kit}: set WNK_KIT_DIR")
 endif ()
 # set(WNK_FFMPEG ON)  # media playback: see the kit's docs/AGENT-APP-GUIDE.md, "Media playback"
+list(PREPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/patches/sdl-webos")
 include("${_kit}/cmake/WnkApp.cmake")
 
 # The WebKit engine (engine/ built with the glibc 2.28 toolchain, plus its bundled libraries) is staged by

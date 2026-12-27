@@ -1,0 +1,22 @@
+diff --git a/src/video/wayland/SDL_waylandwebos_osk.c b/src/video/wayland/SDL_waylandwebos_osk.c
+index 73ff8a2..4cc2c66 100644
+--- a/src/video/wayland/SDL_waylandwebos_osk.c
++++ b/src/video/wayland/SDL_waylandwebos_osk.c
+@@ -36,3 +36,2 @@ struct webos_osk_data
+ {
+-    struct wl_seat *seat;
+     struct text_model *text_model;
+@@ -142,3 +141,2 @@ static SDL_bool ensureTextModel(SDL_VideoData *waylandData)
+         osk_data = SDL_calloc(1, sizeof(struct webos_osk_data));
+-        osk_data->seat = waylandData->input->seat;
+         waylandData->webos_screen_keyboard_data = osk_data;
+@@ -267,9 +265,2 @@ void osk_input_panel_state(void *data, struct text_model *text_model, uint32_t s
+     osk_data->state = state;
+-    if (state == 0) {
+-        text_model_deactivate(text_model, osk_data->seat);
+-        osk_data->text_model = NULL;
+-
+-        (void)SDL_EventState(SDL_TEXTINPUT, SDL_DISABLE);
+-        (void)SDL_EventState(SDL_TEXTEDITING, SDL_DISABLE);
+-    }
+ }
